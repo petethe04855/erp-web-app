@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   validate-and-build:
-    name: Typecheck, Security Scan & Build
+    name: Lint, Test & Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -51,6 +51,12 @@ jobs:
 
       - name: TypeScript Type Check
         run: npm run typecheck
+
+      - name: Run Tests (Vitest)
+        run: npm test
+
+      - name: ESLint
+        run: npm run lint
 
       - name: Verify Next.js Build
         run: npm run build
@@ -85,10 +91,10 @@ jobs:
 
           case "$JOB_RESULT" in
             success)
-              TITLE="✅ Expense Upload CI ผ่าน (Typecheck, Security Scan & Build)"
+              TITLE="✅ Expense Upload CI ผ่าน (Lint, Test & Build)"
               COLOR=3066993 ;;
             *)
-              TITLE="❌ Expense Upload CI ไม่ผ่าน (Typecheck, Security Scan & Build)"
+              TITLE="❌ Expense Upload CI ไม่ผ่าน (Lint, Test & Build)"
               COLOR=15158332 ;;
           esac
 
