@@ -64,10 +64,8 @@ jobs:
             exit 1
           fi
 
-      - name: Build and transfer image
+      - name: Build Docker image
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
           LIFF_ID: ${{ vars.NEXT_PUBLIC_LIFF_ID || secrets.NEXT_PUBLIC_LIFF_ID }}
           LIFF_ID_INCOME: ${{ vars.NEXT_PUBLIC_LIFF_ID_INCOME || secrets.NEXT_PUBLIC_LIFF_ID_INCOME }}
         run: |
@@ -79,8 +77,24 @@ jobs:
           if [ -z "$LIFF_ID_INCOME" ]; then
             echo "::warning::NEXT_PUBLIC_LIFF_ID_INCOME is not set; /income will use NEXT_PUBLIC_LIFF_ID."
           fi
-          ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" true
           docker build --build-arg "INTERNAL_ERP_API_URL=http://erp-api:8084/api/v1" --build-arg "NEXT_PUBLIC_LIFF_ID=$LIFF_ID" --build-arg "NEXT_PUBLIC_LIFF_ID_INCOME=$LIFF_ID_INCOME" -t "erp-expense-upload:$GITHUB_SHA" .
+
+      - name: Scan Docker image (Trivy)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: erp-expense-upload:${GITHUB_SHA}
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: CRITICAL
+
+      - name: Transfer image to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" true
           docker save "erp-expense-upload:$GITHUB_SHA" | ssh -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" docker load
 
       - name: Deploy and check web
