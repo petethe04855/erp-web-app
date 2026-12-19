@@ -17,9 +17,9 @@ interface UploadQueueListProps {
 }
 
 const STATUS: Record<UploadItem["status"], { label: string; cls: string }> = {
-  queued: { label: "รอสแกน", cls: "bg-neutral-100 text-neutral-600" },
+  queued: { label: "รอสแกน", cls: "bg-slate-100 text-slate-600" },
   scanning: { label: "กำลังสแกน", cls: "bg-blue-50 text-blue-700" },
-  review: { label: "รอตรวจทาน", cls: "bg-amber-50 text-amber-800" },
+  review: { label: "รอตรวจทาน", cls: "bg-amber-50 text-amber-700" },
   saving: { label: "กำลังบันทึก", cls: "bg-blue-50 text-blue-700" },
   saved: { label: "บันทึกแล้ว", cls: "bg-emerald-50 text-emerald-700" },
   error: { label: "สแกนไม่สำเร็จ", cls: "bg-red-50 text-red-700" },
@@ -42,20 +42,20 @@ export function UploadQueueList({
   const busy = items.some((it) => it.status === "scanning" || it.status === "saving") || isSavingAll;
 
   return (
-    <div className="w-full bg-white border border-neutral-200 rounded-2xl overflow-hidden shadow-sm">
-      <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-100">
-        <span className="text-xs font-semibold text-neutral-800">ไฟล์ที่อัปโหลด ({items.length})</span>
+    <div className="w-full bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <div className="px-4 py-3 flex items-center justify-between border-b border-slate-100">
+        <span className="text-xs font-semibold text-slate-900">ไฟล์ที่อัปโหลด ({items.length})</span>
         <button
           type="button"
           onClick={onClear}
           disabled={busy}
-          className="text-[11px] text-neutral-500 hover:text-neutral-900 disabled:opacity-40"
+          className="text-[11px] text-slate-500 hover:text-slate-900 disabled:opacity-40"
         >
           ล้างรายการ
         </button>
       </div>
 
-      <ul className="divide-y divide-neutral-100">
+      <ul className="divide-y divide-slate-100">
         {items.map((it) => {
           const st = STATUS[it.status];
           const amount = it.record?.amount ?? it.draft?.amount ?? it.scan?.amount;
@@ -69,26 +69,26 @@ export function UploadQueueList({
                 onClick={() => onOpen(it.id)}
                 className="flex flex-1 min-w-0 items-center gap-3 text-left disabled:cursor-default"
               >
-                <div className="h-11 w-11 flex-shrink-0 overflow-hidden rounded-lg border border-neutral-200">
+                <div className="h-11 w-11 flex-shrink-0 overflow-hidden rounded-lg border border-slate-200">
                   <SlipPreview url={it.previewUrl} isPdf={it.isPdf} alt={it.file.name} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-semibold text-neutral-900">{it.file.name}</div>
-                  <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-neutral-500">
+                  <div className="truncate text-xs font-semibold text-slate-900">{it.file.name}</div>
+                  <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-600">
                     {amount !== undefined && it.status !== "error" && (
-                      <span className="font-mono font-semibold text-neutral-800">฿{baht(Number(amount))}</span>
+                      <span className="font-mono font-semibold text-blue-600">฿{baht(Number(amount))}</span>
                     )}
                     {date && it.status !== "error" && <span>{date}</span>}
                     {it.record?.code && <span className="font-mono">{it.record.code}</span>}
                     {it.error && (
-                      <span className="flex items-center gap-1 text-red-600">
+                      <span className="flex items-center gap-1 text-red-700">
                         <AlertCircle className="h-3 w-3" />
                         {it.error}
                       </span>
                     )}
                   </div>
                 </div>
-                {canOpen && <ChevronRight className="h-4 w-4 flex-shrink-0 text-neutral-400" />}
+                {canOpen && <ChevronRight className="h-4 w-4 flex-shrink-0 text-slate-400" />}
               </button>
 
               <span className={`inline-flex flex-shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${st.cls}`}>
@@ -99,7 +99,7 @@ export function UploadQueueList({
               </span>
 
               {it.status === "error" && (
-                <button type="button" title="ลองใหม่" onClick={() => onRetry(it.id)} className="rounded p-1 text-neutral-500 hover:bg-neutral-100">
+                <button type="button" title="ลองใหม่" onClick={() => onRetry(it.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-blue-600">
                   <RotateCcw className="h-4 w-4" />
                 </button>
               )}
@@ -109,7 +109,7 @@ export function UploadQueueList({
                   title="เอาไฟล์ออก"
                   disabled={isSavingAll}
                   onClick={() => onRemove(it.id)}
-                  className="rounded p-1 text-neutral-400 hover:bg-red-50 hover:text-red-600"
+                  className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-700"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -120,17 +120,17 @@ export function UploadQueueList({
       </ul>
 
       {reviewCount > 0 && (
-        <div className="border-t border-neutral-100 p-3">
+        <div className="border-t border-slate-100 p-3">
           <button
             type="button"
             onClick={onSaveAll}
             disabled={busy}
-            className="w-full py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm shadow-blue-600/20 flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
-            {isSavingAll ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
+            {isSavingAll ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4 text-white/95" />}
             บันทึกทั้งหมด ({reviewCount})
           </button>
-          <p className="mt-1.5 text-center text-[10px] text-neutral-400">
+          <p className="mt-1.5 text-center text-[10px] text-slate-500">
             บันทึกตามข้อมูลที่ AI สแกน (หรือที่แก้ไขไว้) — กดที่ไฟล์เพื่อตรวจทานก่อนได้
           </p>
         </div>

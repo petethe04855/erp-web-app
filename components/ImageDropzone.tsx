@@ -130,17 +130,17 @@ export function ImageDropzone({
         type="button"
         disabled={disabled}
         onClick={() => cameraInputRef.current?.click()}
-        className="w-full relative overflow-hidden group bg-neutral-900 hover:bg-neutral-800 active:scale-[0.99] text-white rounded-2xl p-6 shadow-sm border border-neutral-800 transition-all flex flex-col items-center justify-center space-y-3"
+        className="w-full relative overflow-hidden group bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-2xl p-6 shadow-md shadow-blue-600/20 border border-blue-600 transition-all flex flex-col items-center justify-center space-y-3"
       >
-        <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center group-hover:scale-105 transition-transform">
+        <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center group-hover:scale-105 transition-transform">
           <Camera className="w-7 h-7 text-white" />
         </div>
         <div className="text-center">
           <div className="text-base font-bold tracking-wide flex items-center justify-center space-x-1.5">
             <span>{copy.title}</span>
-            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <Sparkles className="w-4 h-4 text-sky-200" />
           </div>
-          <p className="text-xs text-neutral-400 mt-0.5">{copy.subtitle}</p>
+          <p className="text-xs text-blue-100 mt-0.5">{copy.subtitle}</p>
         </div>
       </button> */}
 
@@ -152,30 +152,30 @@ export function ImageDropzone({
         onClick={() => !disabled && galleryInputRef.current?.click()}
         className={`w-full rounded-2xl border-2 border-dashed p-6 transition-all cursor-pointer flex flex-col items-center justify-center text-center space-y-2.5 bg-white ${
           isDragging
-            ? "border-neutral-900 bg-neutral-50 scale-[1.01]"
-            : "border-neutral-300 hover:border-neutral-400 hover:bg-neutral-50/50"
+            ? "border-blue-600 bg-blue-50 scale-[1.01]"
+            : "border-slate-300 hover:border-blue-600 hover:bg-blue-50/60"
         } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
       >
-        <div className="flex items-center space-x-2.5 text-neutral-500">
-          <div className="p-2 rounded-xl bg-neutral-100 border border-neutral-200">
-            <ImageIcon className="w-4 h-4 text-neutral-700" />
+        <div className="flex items-center space-x-2.5 text-blue-600">
+          <div className="p-2 rounded-xl bg-slate-100 border border-slate-200">
+            <ImageIcon className="w-4 h-4 text-blue-600" />
           </div>
-          <div className="p-2 rounded-xl bg-neutral-100 border border-neutral-200">
-            <FileText className="w-4 h-4 text-neutral-700" />
+          <div className="p-2 rounded-xl bg-slate-100 border border-slate-200">
+            <FileText className="w-4 h-4 text-blue-600" />
           </div>
-          <div className="p-2 rounded-xl bg-neutral-100 border border-neutral-200 hidden sm:flex">
-            <UploadCloud className="w-4 h-4 text-neutral-700" />
+          <div className="p-2 rounded-xl bg-slate-100 border border-slate-200 hidden sm:flex">
+            <UploadCloud className="w-4 h-4 text-blue-600" />
           </div>
-          <div className="p-2 rounded-xl bg-neutral-100 border border-neutral-200 hidden sm:flex">
-            <Clipboard className="w-4 h-4 text-neutral-700" />
+          <div className="p-2 rounded-xl bg-slate-100 border border-slate-200 hidden sm:flex">
+            <Clipboard className="w-4 h-4 text-blue-600" />
           </div>
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-neutral-800">
+          <p className="text-sm font-semibold text-slate-900">
             เลือกไฟล์จากคลัง หรือลากไฟล์มาวาง
           </p>
-          <p className="text-xs text-neutral-500 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             รองรับ JPG, PNG, WebP, PDF · เลือกได้หลายไฟล์ (ไม่เกิน 10 MB ต่อไฟล์ หรือกด Ctrl+V เพื่อวางรูป)
           </p>
         </div>
