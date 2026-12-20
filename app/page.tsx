@@ -33,7 +33,7 @@ export default function HomePage() {
   }, [isLiffReady, router]);
 
   return (
-    <div className="min-h-screen bg-[#111111] flex flex-col items-center justify-center p-4 text-white">
+    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 text-white">
       <div className="w-8 h-8 border-3 border-[#00C300] border-t-transparent rounded-full animate-spin" />
     </div>
   );

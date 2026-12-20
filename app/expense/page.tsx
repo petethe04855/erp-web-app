@@ -17,7 +17,7 @@ export default function ExpenseUploadPage() {
 
   return (
     <LineLoginGate>
-      <main className="min-h-screen bg-[#f7f7f7] text-neutral-900 flex flex-col items-center justify-start p-4 sm:p-6 relative">
+      <main className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center justify-start p-4 sm:p-6 relative">
         <div className="w-full max-w-md mx-auto space-y-4">
           <AppHeader
             title="Chawy ERP · Expense"

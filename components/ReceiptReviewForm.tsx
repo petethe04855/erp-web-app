@@ -110,13 +110,13 @@ export function ReceiptReviewForm({
       {/* Lightbox / Zoom modal */}
       {isZoomOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 animate-in fade-in duration-150"
           onClick={() => setIsZoomOpen(false)}
         >
           <button
             type="button"
             onClick={() => setIsZoomOpen(false)}
-            className="absolute top-4 right-4 p-2 rounded-full bg-neutral-800 text-white hover:bg-neutral-700"
+            className="absolute top-4 right-4 p-2 rounded-full bg-slate-900 text-white hover:bg-slate-800"
           >
             <X className="w-6 h-6" />
           </button>
@@ -133,7 +133,7 @@ export function ReceiptReviewForm({
       )}
 
       {/* Slip Thumbnail Banner & Zoom Trigger */}
-      <div className="relative w-full h-32 rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200 group shadow-sm">
+      <div className="relative w-full h-32 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 group shadow-sm">
         <SlipPreview
           url={slipDisplayUrl}
           isPdf={slipIsPdf}
@@ -141,7 +141,7 @@ export function ReceiptReviewForm({
           fileName={fileName}
           className="filter brightness-95 group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
           <div className="flex items-center space-x-2">
@@ -156,7 +156,7 @@ export function ReceiptReviewForm({
           <button
             type="button"
             onClick={() => setIsZoomOpen(true)}
-            className="flex items-center space-x-1 text-xs text-white bg-black/50 hover:bg-black/70 px-2.5 py-1 rounded-lg backdrop-blur-md transition-colors"
+            className="flex items-center space-x-1 text-xs text-white bg-slate-900/60 hover:bg-slate-900/80 px-2.5 py-1 rounded-lg backdrop-blur-md transition-colors"
           >
             <ZoomIn className="w-3.5 h-3.5" />
             <span>{slipIsPdf ? "เปิดดู PDF" : "ดูภาพขยาย"}</span>
@@ -165,14 +165,14 @@ export function ReceiptReviewForm({
       </div>
 
       {/* Main Review Card */}
-      <div className="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
         {/* Total Amount Big Input */}
-        <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-4 text-center">
-          <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block">
-            ยอดเงินสุทธิ (บาท) <span className="text-red-500">*</span>
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+          <label className="text-xs font-semibold text-slate-600 uppercase tracking-wider block">
+            ยอดเงินสุทธิ (บาท) <span className="text-red-600">*</span>
           </label>
           <div className="flex items-center justify-center space-x-1.5 mt-1">
-            <span className="text-2xl font-bold text-neutral-400 font-mono">฿</span>
+            <span className="text-2xl font-bold text-blue-600/70 font-mono">฿</span>
             <input
               type="number"
               step="0.01"
@@ -181,7 +181,7 @@ export function ReceiptReviewForm({
               onChange={(e) =>
                 setFormData({ ...formData, amount: parseFloat(e.target.value) || 0 })
               }
-              className="w-48 text-center text-3xl font-extrabold text-neutral-900 bg-transparent border-b-2 border-neutral-300 focus:outline-none focus:border-neutral-900 transition-colors font-mono"
+              className="w-48 text-center text-3xl font-extrabold text-blue-600 bg-transparent border-b-2 border-slate-300 focus:outline-none focus:border-blue-600 transition-colors font-mono"
             />
           </div>
         </div>
@@ -190,23 +190,23 @@ export function ReceiptReviewForm({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {/* Date */}
           <div>
-            <label className="text-xs font-semibold text-neutral-700 flex items-center space-x-1.5 mb-1">
-              <Calendar className="w-3.5 h-3.5 text-neutral-500" />
-              <span>วันที่ <span className="text-red-500">*</span></span>
+            <label className="text-xs font-semibold text-slate-600 flex items-center space-x-1.5 mb-1">
+              <Calendar className="w-3.5 h-3.5 text-slate-500" />
+              <span>วันที่ <span className="text-red-600">*</span></span>
             </label>
             <input
               type="date"
               required
               value={formData.date}
               onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-white"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white transition-shadow"
             />
           </div>
 
           {/* Category */}
           <div>
-            <label className="text-xs font-semibold text-neutral-700 flex items-center space-x-1.5 mb-1">
-              <Tag className="w-3.5 h-3.5 text-neutral-500" />
+            <label className="text-xs font-semibold text-slate-600 flex items-center space-x-1.5 mb-1">
+              <Tag className="w-3.5 h-3.5 text-slate-500" />
               <span>{copy.categoryLabel}</span>
             </label>
             <select
@@ -214,7 +214,7 @@ export function ReceiptReviewForm({
               onChange={(e) =>
                 setFormData({ ...formData, category: e.target.value })
               }
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-white"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white transition-shadow"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -226,8 +226,8 @@ export function ReceiptReviewForm({
 
           {/* Channel */}
           <div>
-            <label className="text-xs font-semibold text-neutral-700 flex items-center space-x-1.5 mb-1">
-              <Layers className="w-3.5 h-3.5 text-neutral-500" />
+            <label className="text-xs font-semibold text-slate-600 flex items-center space-x-1.5 mb-1">
+              <Layers className="w-3.5 h-3.5 text-slate-500" />
               <span>{copy.channelLabel}</span>
             </label>
             <select
@@ -235,7 +235,7 @@ export function ReceiptReviewForm({
               onChange={(e) =>
                 setFormData({ ...formData, channel: e.target.value })
               }
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-white"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white transition-shadow"
             >
               {EXPENSE_CHANNELS.map((ch) => (
                 <option key={ch} value={ch}>
@@ -247,8 +247,8 @@ export function ReceiptReviewForm({
 
           {/* Vendor */}
           <div>
-            <label className="text-xs font-semibold text-neutral-700 flex items-center space-x-1.5 mb-1">
-              <Store className="w-3.5 h-3.5 text-neutral-500" />
+            <label className="text-xs font-semibold text-slate-600 flex items-center space-x-1.5 mb-1">
+              <Store className="w-3.5 h-3.5 text-slate-500" />
               <span>{copy.vendorLabel}</span>
             </label>
             <input
@@ -256,14 +256,14 @@ export function ReceiptReviewForm({
               value={formData.vendor}
               placeholder={copy.vendorPlaceholder}
               onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-white"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white transition-shadow"
             />
           </div>
 
           {/* Invoice / Order Ref */}
           <div>
-            <label className="text-xs font-semibold text-neutral-700 flex items-center space-x-1.5 mb-1">
-              <Hash className="w-3.5 h-3.5 text-neutral-500" />
+            <label className="text-xs font-semibold text-slate-600 flex items-center space-x-1.5 mb-1">
+              <Hash className="w-3.5 h-3.5 text-slate-500" />
               <span>เลขที่คำสั่งซื้อ / อ้างอิง</span>
             </label>
             <input
@@ -273,15 +273,15 @@ export function ReceiptReviewForm({
               onChange={(e) =>
                 setFormData({ ...formData, invoice_ref: e.target.value })
               }
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-white"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white transition-shadow"
             />
           </div>
 
           {/* Product Summary */}
           <div>
-            <label className="text-xs font-semibold text-neutral-700 flex items-center space-x-1.5 mb-1">
-              <Package className="w-3.5 h-3.5 text-neutral-500" />
-              <span>{copy.productLabel} <span className="text-red-500">*</span></span>
+            <label className="text-xs font-semibold text-slate-600 flex items-center space-x-1.5 mb-1">
+              <Package className="w-3.5 h-3.5 text-slate-500" />
+              <span>{copy.productLabel} <span className="text-red-600">*</span></span>
             </label>
             <input
               type="text"
@@ -291,15 +291,15 @@ export function ReceiptReviewForm({
               onChange={(e) =>
                 setFormData({ ...formData, product_name: e.target.value })
               }
-              className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-white"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white transition-shadow"
             />
           </div>
         </div>
 
         {/* Itemized Description */}
         <div>
-          <label className="text-xs font-semibold text-neutral-700 flex items-center space-x-1.5 mb-1">
-            <FileText className="w-3.5 h-3.5 text-neutral-500" />
+          <label className="text-xs font-semibold text-slate-600 flex items-center space-x-1.5 mb-1">
+            <FileText className="w-3.5 h-3.5 text-slate-500" />
             <span>รายละเอียดสินค้า / หมายเหตุ</span>
           </label>
           <textarea
@@ -309,15 +309,15 @@ export function ReceiptReviewForm({
             onChange={(e) =>
               setFormData({ ...formData, description: e.target.value })
             }
-            className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-xs text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900 bg-white"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 bg-white transition-shadow"
           />
         </div>
 
         {/* User Attribution */}
-        <div className="flex items-center space-x-1.5 text-xs text-neutral-500 pt-1">
-          <User className="w-3.5 h-3.5 text-neutral-400" />
+        <div className="flex items-center space-x-1.5 text-xs text-slate-600 pt-1">
+          <User className="w-3.5 h-3.5 text-slate-400" />
           <span>บันทึกโดย:</span>
-          <span className="font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-md flex items-center space-x-1.5">
+          <span className="font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md flex items-center space-x-1.5">
             <span className="w-2 h-2 rounded-full bg-[#06C755]" />
             <span>{formData.created_by}</span>
           </span>
@@ -334,9 +334,9 @@ export function ReceiptReviewForm({
           <button
             type="submit"
             disabled={isSaving}
-            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:scale-[0.99] text-white font-semibold text-sm shadow-sm flex items-center justify-center space-x-2 transition-all disabled:opacity-50"
+            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm shadow-blue-600/20 flex items-center justify-center space-x-2 transition-all disabled:opacity-50"
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-white/95" />
             <span>{isSaving ? "กำลังบันทึกข้อมูล..." : copy.submitLabel}</span>
           </button>
 
@@ -344,9 +344,9 @@ export function ReceiptReviewForm({
             type="button"
             disabled={isSaving}
             onClick={onRetake}
-            className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-700 font-medium text-sm flex items-center justify-center space-x-1.5 transition-all shadow-sm"
+            className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 font-medium text-sm flex items-center justify-center space-x-1.5 transition-all shadow-sm"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-neutral-500" />
+            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
             <span>{secondaryLabel}</span>
           </button>
         </div>

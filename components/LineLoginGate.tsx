@@ -15,12 +15,12 @@ export function LineLoginGate({ children }: LineLoginGateProps) {
   // 1. Initializing LIFF SDK / Checking Login
   if (!isLiffReady) {
     return (
-      <div className="min-h-screen bg-[#111111] flex flex-col items-center justify-center p-4 text-white">
+      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 text-white">
         <h1 className="text-4xl sm:text-5xl font-black text-[#00C300] tracking-wider mb-8 select-none">
           LINE
         </h1>
         <div className="w-8 h-8 border-3 border-[#00C300] border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-sm font-medium text-neutral-400">
+        <p className="text-sm font-medium text-slate-400">
           กำลังตรวจสอบสถานะการเข้าสู่ระบบ LINE...
         </p>
       </div>
@@ -30,25 +30,25 @@ export function LineLoginGate({ children }: LineLoginGateProps) {
   // 2. LIFF ID is not yet configured
   if (!liffIdConfigured) {
     return (
-      <div className="min-h-screen bg-[#111111] flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-[#1c1c1e] rounded-3xl p-6 sm:p-8 border border-neutral-800 text-center text-white">
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-800 text-center text-white">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 mb-4">
             <KeyRound className="w-7 h-7" />
           </div>
           <h2 className="text-lg font-bold text-white mb-2">
             ยังไม่ได้กำหนดค่า LINE LIFF ID
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 mb-6 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-400 mb-6 leading-relaxed">
             ระบบกำหนดให้ต้องเชื่อมต่อบัญชี LINE ก่อนใช้งาน กรุณาระบุ{" "}
-            <code className="bg-neutral-800 text-amber-400 px-1.5 py-0.5 rounded font-mono text-xs">
+            <code className="bg-slate-800 text-amber-400 px-1.5 py-0.5 rounded font-mono text-xs">
               NEXT_PUBLIC_LIFF_ID
             </code>{" "}
-            ในไฟล์ <code className="bg-neutral-800 px-1 py-0.5 rounded text-xs">.env</code> หรือ{" "}
-            <code className="bg-neutral-800 px-1 py-0.5 rounded text-xs">.env.example</code>
+            ในไฟล์ <code className="bg-slate-800 px-1 py-0.5 rounded text-xs">.env</code> หรือ{" "}
+            <code className="bg-slate-800 px-1 py-0.5 rounded text-xs">.env.example</code>
           </p>
-          <div className="bg-black/50 rounded-2xl p-4 text-left border border-neutral-800 mb-6 space-y-2">
-            <p className="text-xs font-semibold text-neutral-300">ตัวอย่างการตั้งค่า:</p>
-            <pre className="text-[11px] font-mono text-neutral-200 bg-neutral-900 p-2.5 rounded-lg overflow-x-auto">
+          <div className="bg-slate-950/70 rounded-2xl p-4 text-left border border-slate-800 mb-6 space-y-2">
+            <p className="text-xs font-semibold text-slate-300">ตัวอย่างการตั้งค่า:</p>
+            <pre className="text-[11px] font-mono text-slate-200 bg-slate-900 p-2.5 rounded-lg overflow-x-auto">
               NEXT_PUBLIC_LIFF_ID=2012195196-DRdyjiyt
             </pre>
           </div>
@@ -62,7 +62,7 @@ export function LineLoginGate({ children }: LineLoginGateProps) {
     const isUrlMismatch = error && (error.includes("not under") || error.includes("URL"));
 
     return (
-      <div className="min-h-screen bg-[#111111] flex flex-col items-center justify-center p-4 select-none">
+      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 select-none">
         <div className="max-w-xs w-full flex flex-col items-center text-center">
           {/* Green LINE Brand Logo Header */}
           <h1 className="text-5xl font-black text-[#00C300] tracking-wider mb-8">
@@ -71,7 +71,7 @@ export function LineLoginGate({ children }: LineLoginGateProps) {
 
           {/* User Profile Avatar / Default LINE Icon */}
           <div className="relative mb-5">
-            <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-neutral-800 shadow-xl bg-[#222222] flex items-center justify-center">
+            <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-slate-800 shadow-xl bg-slate-900 flex items-center justify-center">
               <svg
                 className="w-14 h-14 fill-[#00C300]"
                 viewBox="0 0 24 24"
@@ -83,7 +83,7 @@ export function LineLoginGate({ children }: LineLoginGateProps) {
           </div>
 
           {/* Subtext */}
-          <p className="text-xs text-neutral-400 mb-1 font-normal">
+          <p className="text-xs text-slate-400 mb-1 font-normal">
             Continue as
           </p>
           <p className="text-base font-bold text-white mb-6">
@@ -120,18 +120,18 @@ export function LineLoginGate({ children }: LineLoginGateProps) {
           <button
             onClick={() => bypassLogin("พีท")}
             type="button"
-            className="w-full py-2.5 px-4 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700/80 text-neutral-300 font-medium text-xs transition-all mb-4 cursor-pointer flex items-center justify-center space-x-1.5"
+            className="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-medium text-xs transition-all mb-4 cursor-pointer flex items-center justify-center space-x-1.5"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>เข้าสู่ระบบทันที (โหมดทดสอบ: พีท)</span>
-            <ArrowRight className="w-3 h-3 text-neutral-400" />
+            <ArrowRight className="w-3 h-3 text-slate-400" />
           </button>
 
           {/* Log in to another account link */}
           <button
             onClick={login}
             type="button"
-            className="text-xs text-[#3b82f6] hover:text-[#60a5fa] hover:underline cursor-pointer transition-colors"
+            className="text-xs text-blue-400 hover:text-blue-300 hover:underline cursor-pointer transition-colors"
           >
             Log in to another account
           </button>

@@ -40,7 +40,7 @@ export function SlipPreview({ url, isPdf, variant = "cover", alt = "Slip", class
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-neutral-700 border-t border-neutral-200 hover:bg-neutral-50"
+          className="flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-blue-700 border-t border-slate-200 hover:bg-blue-50"
         >
           <ExternalLink className="w-3.5 h-3.5" /> เปิดไฟล์ PDF ในแท็บใหม่
         </a>
@@ -49,10 +49,10 @@ export function SlipPreview({ url, isPdf, variant = "cover", alt = "Slip", class
   }
 
   return (
-    <div className={`w-full h-full flex flex-col items-center justify-center gap-1.5 bg-neutral-100 text-neutral-600 ${className}`}>
+    <div className={`w-full h-full flex flex-col items-center justify-center gap-1.5 bg-slate-100 text-slate-600 ${className}`}>
       <FileText className="w-8 h-8 text-red-500" />
       <span className="text-[11px] font-semibold">PDF</span>
-      {fileName && <span className="max-w-[80%] truncate text-[10px] text-neutral-500">{fileName}</span>}
+      {fileName && <span className="max-w-[80%] truncate text-[10px] text-slate-500">{fileName}</span>}
     </div>
   );
 }
