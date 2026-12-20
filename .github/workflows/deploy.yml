@@ -80,7 +80,7 @@ jobs:
           docker build --build-arg "INTERNAL_ERP_API_URL=http://erp-api:8084/api/v1" --build-arg "NEXT_PUBLIC_LIFF_ID=$LIFF_ID" --build-arg "NEXT_PUBLIC_LIFF_ID_INCOME=$LIFF_ID_INCOME" -t "erp-expense-upload:$GITHUB_SHA" .
 
       - name: Scan Docker image (Trivy)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: erp-expense-upload:${GITHUB_SHA}
           format: table
