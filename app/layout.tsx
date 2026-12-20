@@ -17,7 +17,7 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#ffffff",
+  themeColor: "#f8fafc",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th" className={lineSeedSansTH.variable}>
-      <body className="bg-[#f7f7f7] text-neutral-900 min-h-screen selection:bg-neutral-900 selection:text-white">
+      <body className="bg-slate-50 text-slate-900 min-h-screen selection:bg-blue-600 selection:text-white">
         <LiffProvider>{children}</LiffProvider>
       </body>
     </html>

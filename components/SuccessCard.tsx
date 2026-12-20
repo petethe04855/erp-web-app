@@ -34,7 +34,7 @@ export function SuccessCard({ expense, onUploadNext, kind = "expense", count = 1
         particleCount: 80,
         spread: 60,
         origin: { y: 0.6 },
-        colors: ["#10b981", "#34d399", "#06C755", "#6ee7b7", "#18181b"],
+        colors: ["#2563eb", "#0ea5e9", "#10b981", "#3b82f6", "#0f172a"],
       });
     } catch {
       // Ignore if not supported
@@ -47,59 +47,59 @@ export function SuccessCard({ expense, onUploadNext, kind = "expense", count = 1
   });
 
   return (
-    <div className="w-full bg-white border border-neutral-200 rounded-3xl p-6 text-center space-y-5 shadow-sm">
+    <div className="w-full bg-white border border-slate-200 rounded-3xl p-6 text-center space-y-5 shadow-sm">
       {/* Radiant Checkmark Badge */}
       <div className="flex flex-col items-center">
-        <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 shadow-sm">
+        <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shadow-sm">
           <CheckCircle className="w-9 h-9" />
         </div>
 
-        <h2 className="text-lg font-bold text-neutral-900 mt-3">
+        <h2 className="text-lg font-bold text-slate-900 mt-3">
           {copy.title}
         </h2>
         {count > 1 && (
           <p className="text-sm font-semibold text-emerald-700 mt-1">บันทึกแล้ว {count} รายการ</p>
         )}
-        <p className="text-xs text-neutral-500 mt-0.5">
+        <p className="text-xs text-slate-600 mt-0.5">
           ข้อมูลได้ถูกจัดเก็บเข้าสู่ระบบ Chawy ERP เรียบร้อยแล้ว
         </p>
       </div>
 
       {/* Summary Card (latest saved record) */}
-      <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 text-left space-y-2">
-        <div className="flex items-center justify-between pb-2 border-b border-neutral-200">
-          <span className="text-xs text-neutral-500">รหัสเอกสาร</span>
-          <span className="text-xs font-mono font-bold text-neutral-900">
+      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left space-y-2">
+        <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+          <span className="text-xs text-slate-600">รหัสเอกสาร</span>
+          <span className="text-xs font-mono font-bold text-slate-900">
             {expense.code || `#EXP-${expense.id}`}
           </span>
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-xs text-neutral-500">ยอดเงินสุทธิ</span>
-          <span className="text-base font-extrabold text-neutral-900 font-mono">
+          <span className="text-xs text-slate-600">ยอดเงินสุทธิ</span>
+          <span className="text-base font-extrabold text-blue-600 font-mono">
             ฿{formattedAmount}
           </span>
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-xs text-neutral-500">หมวดหมู่</span>
-          <span className="text-xs font-medium text-neutral-800">
+          <span className="text-xs text-slate-600">หมวดหมู่</span>
+          <span className="text-xs font-medium text-slate-900">
             {expense.category}
           </span>
         </div>
 
         {expense.vendor && (
           <div className="flex items-center justify-between">
-            <span className="text-xs text-neutral-500">{copy.vendorLabel}</span>
-            <span className="text-xs font-medium text-neutral-800 truncate max-w-[180px]">
+            <span className="text-xs text-slate-600">{copy.vendorLabel}</span>
+            <span className="text-xs font-medium text-slate-900 truncate max-w-[180px]">
               {expense.vendor}
             </span>
           </div>
         )}
 
         <div className="flex items-center justify-between">
-          <span className="text-xs text-neutral-500">วันที่</span>
-          <span className="text-xs text-neutral-700">{expense.date}</span>
+          <span className="text-xs text-slate-600">วันที่</span>
+          <span className="text-xs text-slate-700">{expense.date}</span>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export function SuccessCard({ expense, onUploadNext, kind = "expense", count = 1
         <button
           type="button"
           onClick={onUploadNext}
-          className="w-full py-3.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:scale-[0.99] text-white font-bold text-sm shadow-sm flex items-center justify-center space-x-2 transition-all"
+          className="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm shadow-blue-600/20 flex items-center justify-center space-x-2 transition-all"
         >
           <Camera className="w-4 h-4" />
           <span>{copy.nextLabel}</span>
